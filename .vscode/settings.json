@@ -1,8 +1,0 @@
-{
-    // Diz ao VS Code onde estao os codigos-fonte.
-    // Usa o REVISADO junto com os testes. O original nao entra aqui porque
-    // as duas classes tem o mesmo nome (ProcessadorPedidos) e dariam conflito.
-    // Para testar o ORIGINAL, use testes\executar-testes.bat.
-    "java.project.sourcePaths": ["revisado", "testes"],
-    "java.project.outputPath": "build/vscode"
-}
