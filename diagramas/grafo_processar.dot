@@ -1,0 +1,45 @@
+// Grafo de fluxo de controle - processar(...) - codigo ORIGINAL
+// N = 14, E = 20, P = 1  =>  V(G) = 20 - 14 + 2 = 8
+// Visualizar em: https://dreampuf.github.io/GraphvizOnline  (colar este texto)
+digraph processar {
+  node [shape=circle, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10];
+
+  // Nos (linhas do codigo original)
+  1  [tooltip="entrada; subtotal = 0; try; i = 0 (25-28)"];
+  2  [tooltip="for: i < precos.length ? (28)", style=filled, fillcolor="#fff3e0"];
+  3  [tooltip="if (precos[i] >= 0) (29)", style=filled, fillcolor="#fff3e0"];
+  4  [tooltip="subtotal += precos[i] (30)"];
+  5  [tooltip="i++ (28)"];
+  6  [tooltip="if (vip ...) (33)", style=filled, fillcolor="#fff3e0"];
+  7  [tooltip="... && subtotal > 100 (33)", style=filled, fillcolor="#fff3e0"];
+  8  [tooltip="subtotal = subtotal * 0.90 (34)"];
+  9  [tooltip="total = subtotal + calcularAcrescimo(...) (36)", style=filled, fillcolor="#fff3e0"];
+  10 [tooltip="if (total >= 0) (37)", style=filled, fillcolor="#fff3e0"];
+  11 [tooltip="ultimoTotal = total; aprovado = true (38-39)"];
+  12 [tooltip="catch (RuntimeException e) { } (41-43)", style=filled, fillcolor="#ffebee"];
+  13 [tooltip="return aprovado (44)"];
+  14 [tooltip="saida (45)", shape=doublecircle];
+
+  // Arestas (20)
+  1 -> 2;
+  2 -> 3   [label="i < length"];
+  2 -> 6   [label="i >= length (fim do laco)"];
+  2 -> 12  [label="NPE: precos == null", style=dashed, color=red];
+  3 -> 4   [label="precos[i] >= 0"];
+  3 -> 5   [label="precos[i] < 0"];
+  4 -> 5;
+  5 -> 2   [label="volta do laco"];
+  6 -> 7   [label="vip"];
+  6 -> 9   [label="!vip"];
+  7 -> 8   [label="subtotal > 100"];
+  7 -> 9   [label="subtotal <= 100"];
+  8 -> 9;
+  9 -> 10  [label="retorno normal"];
+  9 -> 12  [label="NPE: pagamento == null", style=dashed, color=red];
+  10 -> 11 [label="total >= 0"];
+  10 -> 13 [label="total < 0 (inviavel)"];
+  11 -> 13;
+  12 -> 13;
+  13 -> 14;
+}

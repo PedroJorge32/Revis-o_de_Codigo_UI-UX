@@ -1,0 +1,34 @@
+// Grafo de fluxo de controle - calcularAcrescimo(...) - codigo ORIGINAL
+// N = 10, E = 13, P = 1  =>  V(G) = 13 - 10 + 2 = 5
+// Visualizar em: https://dreampuf.github.io/GraphvizOnline  (colar este texto)
+digraph calcularAcrescimo {
+  node [shape=circle, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10];
+
+  // Nos (linhas do codigo original)
+  1  [tooltip="entrada; acrescimo = 0 (linhas 6-7)"];
+  2  [tooltip="switch (pagamento) (8)", style=filled, fillcolor="#fff3e0"];
+  3  [tooltip="case PIX: acrescimo = 0; break (9-11)"];
+  4  [tooltip="case CREDITO: if (parcelas > 1) (12-13)", style=filled, fillcolor="#fff3e0"];
+  5  [tooltip="acrescimo = subtotal * 0.08 (14)"];
+  6  [tooltip="acrescimo = subtotal * 0.03 (15-16)"];
+  7  [tooltip="fim do if; break (17-18)"];
+  8  [tooltip="default: acrescimo = 0 (19-20)"];
+  9  [tooltip="return acrescimo (21-22)"];
+  10 [tooltip="saida (23)", shape=doublecircle];
+
+  // Arestas (13)
+  1 -> 2;
+  2 -> 3  [label="\"PIX\""];
+  2 -> 4  [label="\"CREDITO\""];
+  2 -> 8  [label="default"];
+  2 -> 10 [label="NPE: pagamento == null", style=dashed, color=red];
+  4 -> 5  [label="parcelas > 1"];
+  4 -> 6  [label="parcelas <= 1"];
+  5 -> 7;
+  6 -> 7;
+  3 -> 9  [label="break"];
+  7 -> 9  [label="break"];
+  8 -> 9;
+  9 -> 10 [label="return"];
+}
